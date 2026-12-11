@@ -1,0 +1,87 @@
+plugins {
+    id 'com.android.application' version '8.13.2'
+    id 'com.google.protobuf' version '0.9.4'
+}
+
+android {
+    namespace 'com.android.launcher3'
+    compileSdk 25
+    buildToolsVersion '35.0.0'
+
+    defaultConfig {
+        applicationId 'com.android.launcher3.kitkat'
+        minSdk 21
+        targetSdk 22
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['src', 'WallpaperPicker/src']
+            res.srcDirs = ['WallpaperPicker/res', 'res']
+            proto {
+                srcDir 'protos'
+            }
+        }
+    }
+
+    signingConfigs {
+        release {
+            def ksPath = System.getenv("KEYSTORE_PATH")
+            if (ksPath != null && !ksPath.isEmpty()) {
+                storeFile file(ksPath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (signingConfigs.release.storeFile != null) {
+                signingConfig signingConfigs.release
+            }
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard.flags'
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}
+
+protobuf {
+    protoc {
+        artifact = 'com.google.protobuf:protoc:3.0.0'
+    }
+    generateProtoTasks {
+        all().each { task ->
+            task.builtins {
+                remove java
+                javanano {
+                    option 'ignore_services=true'
+                    option 'java_package=backup.proto|com.android.launcher3.backup'
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation 'com.android.support:support-v13:25.4.0'
+    implementation 'com.google.protobuf.nano:protobuf-javanano:3.0.0-alpha-7'
+}

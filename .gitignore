@@ -1,1 +1,4 @@
 db_files
+local.properties
+.gradle/
+build/

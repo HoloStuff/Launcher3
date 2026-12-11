@@ -35,9 +35,9 @@
     <dimen name="cling_text_block_offset_x">0dp</dimen>
     <dimen name="cling_text_block_offset_y">0dp</dimen>
     <!-- entries for custom clings, will be set in overlays -->
-    <add-resource type="dimen" name="custom_cling_margin_top" />
-    <add-resource type="dimen" name="custom_cling_margin_right" />
-    <add-resource type="dimen" name="custom_cling_margin_left" />
+    <dimen name="custom_cling_margin_top">0dp</dimen>
+    <dimen name="custom_cling_margin_right">0dp</dimen>
+    <dimen name="custom_cling_margin_left">0dp</dimen>
     
     <dimen name="cling_title_text_size">20sp</dimen>
     <dimen name="cling_text_size">14sp</dimen>

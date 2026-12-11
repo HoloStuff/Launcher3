@@ -14,5 +14,5 @@
      limitations under the License.
 -->
 <resources>
-    <bool name="allow_rotation">true</bool>
+    <!-- allow_rotation is defined in Launcher3 res/values-sw600dp/config.xml -->
 </resources>
